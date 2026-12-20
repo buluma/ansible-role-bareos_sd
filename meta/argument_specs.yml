@@ -45,7 +45,11 @@ argument_specs:
       bareos_sd_s3_profiles:
         type: "list"
         default: []
-        description: "A list of S3 profiles to configure."
+        description: "A list of S3 (droplet) profiles to configure. The droplet backend was removed in Bareos 26."
+      bareos_sd_s3_package:
+        type: "str"
+        default: "bareos-storage-droplet"
+        description: "The package that provides the droplet backend, installed when bareos_sd_s3_profiles is set."
       bareos_sd_install_debug_packages:
         type: "bool"
         default: false
