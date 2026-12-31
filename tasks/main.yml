@@ -76,7 +76,7 @@
 
 - name: Install bareos-storage-droplet.
   ansible.builtin.package:
-    name: bareos-storage-droplet
+    name: "{{ bareos_sd_s3_package }}"
   when:
     - bareos_sd_s3_profiles | length > 0
 

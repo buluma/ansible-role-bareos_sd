@@ -62,16 +62,6 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
             - "!saved"
         - name: "disabled-message"
           enabled: false
-      bareos_sd_s3_profiles:
-        - name: exoscale
-          host: "sos.exo.io:443"
-          use_https: true
-          access_key: "SomeAPIKey"
-          secret_key: "SomeSecret"
-          pricing_dir: ""
-          backend: "s3"
-          aws_auth_sign_version: 4
-          aws_region: "ch-gva-2"
 ```
 
 The machine needs to be prepared. In CI this is done using [`molecule/default/prepare.yml`](https://github.com/buluma/ansible-role-bareos_sd/blob/master/molecule/default/prepare.yml):
@@ -158,7 +148,11 @@ bareos_sd_directors: []
 # A list of messages to send to the director.
 bareos_sd_messages: []
 # A list of S3 profiles to configure.
+# These are droplet profiles; the droplet backend was removed in Bareos 26.
 bareos_sd_s3_profiles: []
+
+# The package that provides the droplet backend, installed when bareos_sd_s3_profiles is set.
+bareos_sd_s3_package: bareos-storage-droplet
 ```
 
 ## [Requirements](#requirements)
